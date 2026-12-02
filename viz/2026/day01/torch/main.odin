@@ -9,6 +9,7 @@
 // Run from the repository root:
 //   odin run viz/2026/day01/torch
 // Keys: SPACE restart, ENTER skip to the end, P pause.
+// Add `-- --record` to save the whole animation as captures/day01_torch.gif.
 package main
 
 import "core:fmt"
@@ -238,6 +239,11 @@ main :: proc() {
 		if ok {
 			scene = build_scene(numbers)
 		}
+	}
+
+	if ok && common.record_requested() {
+		common.record_gif("day01_torch", scene.end_time + 12, scene, draw_scene)
+		return
 	}
 
 	if ok && common.shots_requested() {

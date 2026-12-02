@@ -41,6 +41,19 @@ odin run viz/template
 
 Keys in both: SPACE restarts, ENTER skips to the end, P pauses.
 
+## Saving a GIF
+
+Programs accept `--record`, which renders the whole animation frame by frame and saves
+it as `captures/<name>.gif` (git-ignored). It needs `ffmpeg` on the PATH.
+
+```powershell
+odin run viz/2026/day01/shelves -- --record
+```
+
+Recording takes about half a minute; the window shows progress along its bottom edge.
+The shelves GIF is about 2.5 MB. The torch one is about 20 MB because of its soft
+lighting, so convert that to video if it needs to be small.
+
 ## Checking a visualization without watching it
 
 Programs accept `--shots`, which saves still frames of fixed moments into the

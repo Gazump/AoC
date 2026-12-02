@@ -7,6 +7,7 @@
 // Run from the repository root:
 //   odin run viz/2026/day01/shelves
 // Keys: SPACE restart, ENTER skip to the end, P pause.
+// Add `-- --record` to save the whole animation as captures/day01_shelves.gif.
 package main
 
 import "core:fmt"
@@ -286,6 +287,11 @@ main :: proc() {
 	scene: Scene
 	if ok {
 		scene = build_scene(common.parse_ints(common.read_lines(text)))
+	}
+
+	if ok && common.record_requested() {
+		common.record_gif("day01_shelves", scene.end_time + 5, scene, draw_scene)
+		return
 	}
 
 	if ok && common.shots_requested() {

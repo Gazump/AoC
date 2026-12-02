@@ -132,3 +132,80 @@ save_shot :: proc(name: string) {
 	_ = os.make_directory("captures")
 	rl.TakeScreenshot(fmt.ctprintf("captures/%s.png", name))
 }
+
+RECORD_FPS :: 25 // GIF frame delays are whole hundredths of a second, so 25 is exact
+
+// True when the program was started with --record: it should render the whole
+// animation to captures/<name>.gif and exit.
+record_requested :: proc() -> bool {
+	for arg in os.args[1:] {
+		if arg == "--record" {
+			return true
+		}
+	}
+	return false
+}
+
+// Renders `seconds` of an animation frame by frame, off screen, and turns the frames
+// into captures/<name>.gif with ffmpeg (which must be on the PATH). Because it steps
+// time itself, the result is smooth however long each frame takes to draw.
+record_gif :: proc(name: string, seconds: f64, scene: $T, draw: proc(scene: T, t: f64)) {
+	// Heap-allocated: the temporary allocator is emptied after every frame.
+	frames_folder := fmt.aprintf("captures/%s_frames", name)
+	_ = os.make_directory("captures")
+	_ = os.make_directory(frames_folder)
+
+	target := rl.LoadRenderTexture(WINDOW_WIDTH, WINDOW_HEIGHT)
+	defer rl.UnloadRenderTexture(target)
+	total := int(seconds * RECORD_FPS) + 1
+
+	for frame in 0 ..< total {
+		if rl.WindowShouldClose() {
+			fmt.println("Recording cancelled.")
+			return
+		}
+
+		rl.BeginTextureMode(target)
+		draw(scene, f64(frame) / RECORD_FPS)
+		rl.EndTextureMode()
+
+		// Render textures are stored upside down, and their alpha is not meaningful.
+		image := rl.LoadImageFromTexture(target.texture)
+		rl.ImageFlipVertical(&image)
+		rl.ImageFormat(&image, .UNCOMPRESSED_R8G8B8)
+		rl.ExportImage(image, fmt.ctprintf("%s/%04d.png", frames_folder, frame))
+		rl.UnloadImage(image)
+
+		// Show the frame just rendered, with progress, in the window.
+		rl.BeginDrawing()
+		source := rl.Rectangle{0, 0, WINDOW_WIDTH, -WINDOW_HEIGHT}
+		rl.DrawTextureRec(target.texture, source, {0, 0}, rl.WHITE)
+		rl.DrawRectangle(0, WINDOW_HEIGHT - 6, i32(WINDOW_WIDTH * (frame + 1) / total), 6, GREEN)
+		rl.EndDrawing()
+		free_all(context.temp_allocator)
+	}
+
+	// Two passes in one command: build a palette from the frames, then apply it.
+	output := fmt.tprintf("captures/%s.gif", name)
+	ffmpeg := os.Process_Desc {
+		command = {
+			"ffmpeg", "-y", "-loglevel", "error",
+			"-framerate", fmt.tprint(RECORD_FPS),
+			"-i", fmt.tprintf("%s/%%04d.png", frames_folder),
+			"-vf", "split[a][b];[a]palettegen=stats_mode=diff[p];[b][p]paletteuse=dither=none:diff_mode=rectangle",
+			output,
+		},
+	}
+	state, _, errors, err := os.process_exec(ffmpeg, context.allocator)
+	if err != nil || state.exit_code != 0 {
+		fmt.printfln("ffmpeg failed or is not installed. The frames are in %s.", frames_folder)
+		fmt.println(string(errors))
+		return
+	}
+
+	for frame in 0 ..< total {
+		_ = os.remove(fmt.tprintf("%s/%04d.png", frames_folder, frame))
+	}
+	_ = os.remove(frames_folder)
+	fmt.printfln("Saved %s (%d frames at %d fps).", output, total, RECORD_FPS)
+}
