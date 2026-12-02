@@ -12,9 +12,18 @@ visualization necessarily contains a solution.
 
 ## Visualizations
 
-Day 2, "Fulminating Farmland": the robot's program is reordered, then the robot runs
-along the line of waypoints, folded here into a field. Each stop lights up, so the
-reordered program paints the field in bands.
+### Day 1: Dusty Shed
+
+Every container ID gets its own stack; the three most common and the three rarest are
+picked out as the crates arrive.
+
+![Day 1: crates onto shelves](media/day01_shelves.gif)
+
+### Day 2: Fulminating Farmland
+
+The robot's program is reordered, then the robot runs along the line of waypoints,
+folded here into a field. Each stop lights up, so the reordered program paints the
+field in bands.
 
 ![Day 2: the field from above](media/day02_field.gif)
 
