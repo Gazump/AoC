@@ -2,7 +2,7 @@
 // Copy this folder to viz/<year>/dayNN/ and build the real visualization from it.
 //
 // Run from the repository root:
-//   odin run viz/template -out:build/template.exe
+//   odin run viz/template
 package main
 
 import "core:fmt"

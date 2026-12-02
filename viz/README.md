@@ -15,7 +15,7 @@ AI-assisted visualizations of Advent of Code puzzles, one program per day.
 From the repository root:
 
 ```powershell
-odin run viz/template -out:build/template.exe
+odin run viz/template
 ```
 
 ## Adding a day

@@ -32,7 +32,7 @@ Requires the Odin compiler (which on Windows needs the MSVC build tools and Wind
 to link). Run from the repository root so the `inputs/` path resolves:
 
 ```powershell
-odin run viz/template -out:build/template.exe
+odin run viz/template
 ```
 
 See [viz/README.md](viz/README.md) for details.
