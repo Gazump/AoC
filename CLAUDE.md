@@ -25,6 +25,11 @@ This repo has two streams with different rules.
   Build with `-vet`, run with `--shots`, and look at the frames before calling it done.
 - Programs are run from the repository root and read `inputs/<year>/dayNN.txt`.
 
+## Commits
+
+- Commit as the user only. No `Co-Authored-By` trailers, no "Generated with" lines and
+  no mention of AI tools in commit messages or pull request descriptions.
+
 ## Never commit
 
 - Puzzle inputs (`inputs/` is git-ignored), example inputs or puzzle description text.
