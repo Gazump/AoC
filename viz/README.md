@@ -29,6 +29,8 @@ odin run viz/template
 
 - `common/` shared helpers: input loading, window setup, palette.
 - `template/` starter that draws the input as an animated character grid.
+- `2026/day02/farm/` is not a program: it holds the Day 2 puzzle logic, colours and
+  timing shared by that day's three visualizations.
 - `<year>/dayNN/` one program per visualized day, or one subfolder per program when a
   day has several (for example `2026/day01/shelves/` and `2026/day01/torch/`).
 
@@ -38,8 +40,11 @@ odin run viz/template
 | --- | --- | --- |
 | 2026 day 1 | `odin run viz/2026/day01/shelves` | Crates drop onto a stack per ID, building a histogram; the three tallest and three shortest stacks are highlighted. |
 | 2026 day 1 | `odin run viz/2026/day01/torch` | A torch sweeps the dark shed counting crates; at the end only the most common and rarest IDs stay lit. |
+| 2026 day 2 | `odin run viz/2026/day02/rover` | Side view of the farm in a storm: program chips fly into their new order, then the robot drives the waypoint posts doing each job. |
+| 2026 day 2 | `odin run viz/2026/day02/orbit` | The waypoint line wound into a ring of six stations; the program is a spiral of beads that slide into colour bands and fire at the stations. |
+| 2026 day 2 | `odin run viz/2026/day02/field` | The waypoint line folded into a field seen from above; each stop lights up, so the reordered program paints the field in bands. |
 
-Keys in both: SPACE restarts, ENTER skips to the end, P pauses.
+Keys in all of them: SPACE restarts, ENTER skips to the end, P pauses.
 
 ## Saving a GIF
 
