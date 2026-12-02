@@ -8,10 +8,10 @@
   </PropertyGroup>
 
   <!-- F# compiles files in the order listed here: a file can only use what is above it.
-       Add each new DayNN.fs between Input.fs and Program.fs. -->
+       Add each new DayNN/DayNN.fs between Input.fs and Program.fs. -->
   <ItemGroup>
     <Compile Include="Input.fs" />
-    <Compile Include="Day01.fs" />
+    <Compile Include="Day01/Day01.fs" />
     <Compile Include="Program.fs" />
   </ItemGroup>
 

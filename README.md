@@ -13,7 +13,7 @@ visualization necessarily contains a solution.
 ## Layout
 
 ```
-solutions/<year>/         my own solutions: one F# project per year, DayNN.fs per day
+solutions/<year>/DayNN/   my own solutions: one F# project per year, a folder per day
 viz/common/               shared Odin helpers (input loading, window setup)
 viz/template/             starter visualization to copy
 viz/<year>/dayNN/         one Odin program per visualized day
@@ -23,8 +23,9 @@ inputs/<year>/dayNN.txt   puzzle inputs, shared by both streams (git-ignored)
 ## Puzzle inputs
 
 Advent of Code asks that puzzle inputs and puzzle text are not redistributed, so
-`inputs/` is git-ignored and puzzle descriptions are never committed. Save your input
-as `inputs/<year>/dayNN.txt` (for example `inputs/2026/day01.txt`).
+`inputs/` is git-ignored and puzzle descriptions are never committed. Inputs live at
+`inputs/<year>/dayNN.txt` (for example `inputs/2026/day01.txt`). The F# runner downloads
+them automatically given a session cookie; see [solutions/README.md](solutions/README.md).
 
 ## Running a visualization
 

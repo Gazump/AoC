@@ -34,13 +34,23 @@ let main argv =
     match day |> Option.bind (fun n -> Map.tryFind n days |> Option.map (fun parts -> n, parts)) with
     | None -> usage ()
     | Some(n, (part1, part2)) ->
-        // An explicit file (e.g. an example) overrides the day's real input.
-        let file = if argv.Length > 1 then argv[1] else Input.path n
+        // An explicit file (e.g. example.txt) overrides the day's real input. It is
+        // looked up as given first, then inside the day's own folder.
+        let file =
+            if argv.Length > 1 then
+                let inDayFolder = Path.Combine(Input.dayFolder n, argv[1])
 
-        if not (File.Exists file) then
-            eprintfn "Input not found: %s" file
+                if File.Exists argv[1] then Ok argv[1]
+                elif File.Exists inDayFolder then Ok inDayFolder
+                else Error(sprintf "Input not found: %s" argv[1])
+            else
+                Input.ensure n
+
+        match file with
+        | Error message ->
+            eprintfn "%s" message
             1
-        else
+        | Ok file ->
             let input = Input.readFile file
             printfn "Day %d" n
             run "Part 1" part1 input

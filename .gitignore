@@ -28,3 +28,7 @@ Thumbs.db
 # .NET build outputs
 bin/
 obj/
+
+# Advent of Code session cookie (a secret) and example inputs (puzzle text)
+.aoc-session
+solutions/**/example*.txt
