@@ -3,6 +3,7 @@ package common
 
 import "core:fmt"
 import "core:os"
+import "core:strconv"
 import "core:strings"
 import rl "vendor:raylib"
 
@@ -45,4 +46,89 @@ open_window :: proc(title: cstring) {
 	rl.SetConfigFlags({.MSAA_4X_HINT, .VSYNC_HINT})
 	rl.InitWindow(WINDOW_WIDTH, WINDOW_HEIGHT, title)
 	rl.SetTargetFPS(60)
+}
+
+// Parses one integer per line, skipping blank lines.
+parse_ints :: proc(lines: []string) -> []int {
+	numbers := make([dynamic]int, 0, len(lines))
+	for line in lines {
+		trimmed := strings.trim_space(line)
+		if trimmed == "" {
+			continue
+		}
+		value, ok := strconv.parse_int(trimmed)
+		if ok {
+			append(&numbers, value)
+		}
+	}
+	return numbers[:]
+}
+
+// Start times for `count` events that begin slowly and speed up: the gap between
+// events starts at `first_gap` seconds, shrinks by `decay` each event, and never
+// drops below `min_gap`.
+arrival_times :: proc(count: int, start, first_gap, decay, min_gap: f64) -> []f64 {
+	times := make([]f64, count)
+	t := start
+	gap := first_gap
+	for i in 0 ..< count {
+		times[i] = t
+		t += gap
+		gap = max(min_gap, gap * decay)
+	}
+	return times
+}
+
+smoothstep :: proc(from, to, x: f32) -> f32 {
+	u := clamp((x - from) / (to - from), 0, 1)
+	return u * u * (3 - 2 * u)
+}
+
+// Blends two colours; t = 0 gives a, t = 1 gives b.
+mix :: proc(a, b: rl.Color, t: f32) -> rl.Color {
+	u := clamp(t, 0, 1)
+	blend :: proc(x, y: u8, u: f32) -> u8 {
+		return u8(f32(x) + (f32(y) - f32(x)) * u)
+	}
+	return {blend(a.r, b.r, u), blend(a.g, b.g, u), blend(a.b, b.b, u), blend(a.a, b.a, u)}
+}
+
+// Multiplies a colour's brightness, leaving alpha alone.
+shade :: proc(color: rl.Color, brightness: f32) -> rl.Color {
+	k := max(brightness, 0)
+	channel :: proc(x: u8, k: f32) -> u8 {
+		return u8(min(f32(x) * k, 255))
+	}
+	return {channel(color.r, k), channel(color.g, k), channel(color.b, k), color.a}
+}
+
+// A repeatable pseudo-random number in [0, 1] for an index, for per-item variation.
+hash01 :: proc(n: int) -> f32 {
+	x := u32(n) * 2654435761
+	x ~= x >> 15
+	x *= 2246822519
+	x ~= x >> 13
+	return f32(x & 0xffff) / 65535
+}
+
+// Text drawn so that it ends at `right`.
+draw_text_right :: proc(text: cstring, right, y, size: i32, color: rl.Color) {
+	rl.DrawText(text, right - rl.MeasureText(text, size), y, size, color)
+}
+
+// True when the program was started with --shots: it should save still frames of
+// fixed moments into captures/ and exit, which is how visualizations are checked.
+shots_requested :: proc() -> bool {
+	for arg in os.args[1:] {
+		if arg == "--shots" {
+			return true
+		}
+	}
+	return false
+}
+
+// Saves the most recently presented frame as captures/<name>.png.
+save_shot :: proc(name: string) {
+	_ = os.make_directory("captures")
+	rl.TakeScreenshot(fmt.ctprintf("captures/%s.png", name))
 }

@@ -29,4 +29,23 @@ odin run viz/template
 
 - `common/` shared helpers: input loading, window setup, palette.
 - `template/` starter that draws the input as an animated character grid.
-- `<year>/dayNN/` one program per visualized day.
+- `<year>/dayNN/` one program per visualized day, or one subfolder per program when a
+  day has several (for example `2026/day01/shelves/` and `2026/day01/torch/`).
+
+## Visualizations so far
+
+| Day | Program | What it shows |
+| --- | --- | --- |
+| 2026 day 1 | `odin run viz/2026/day01/shelves` | Crates drop onto a stack per ID, building a histogram; the three tallest and three shortest stacks are highlighted. |
+| 2026 day 1 | `odin run viz/2026/day01/torch` | A torch sweeps the dark shed counting crates; at the end only the most common and rarest IDs stay lit. |
+
+Keys in both: SPACE restarts, ENTER skips to the end, P pauses.
+
+## Checking a visualization without watching it
+
+Programs accept `--shots`, which saves still frames of fixed moments into the
+git-ignored `captures/` folder and exits:
+
+```powershell
+odin run viz/2026/day01/torch -- --shots
+```

@@ -18,7 +18,11 @@ This repo has two streams with different rules.
 - Only build a visualization for a day the user has already solved. A visualization
   contains a solution, so check `solutions/<year>/DayNN/DayNN.fs` exists and is more than a stub, or ask first.
 - One program per day in `viz/<year>/dayNN/`, starting from `viz/template/`.
-  Shared helpers go in `viz/common/`.
+  Shared helpers go in `viz/common/`. A day with several visualizations uses one
+  subfolder per program (`viz/<year>/dayNN/<name>/`).
+- Drive animations from a single time value so any moment can be drawn directly, and
+  support `--shots` (see `common.shots_requested`) to save still frames to `captures/`.
+  Build with `-vet`, run with `--shots`, and look at the frames before calling it done.
 - Programs are run from the repository root and read `inputs/<year>/dayNN.txt`.
 
 ## Never commit
