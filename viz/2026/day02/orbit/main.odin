@@ -10,6 +10,8 @@
 //   odin run viz/2026/day02/orbit
 // Keys: SPACE restart, ENTER skip to the end, P pause.
 // Add `-- --record` to save the whole animation as captures/day02_orbit.gif.
+// Add `-- --part1` to run the program as written, with no reordering (part one);
+// that records to captures/day02_orbit_part1.gif.
 package main
 
 import "core:fmt"
@@ -25,6 +27,10 @@ DAY :: 2
 SORT_BEGIN :: 1.5
 SORT_FINISH :: 9.0
 RUN_START :: 10.5
+PART_ONE_RUN_START :: 3.0 // with nothing to reorder, the run can begin sooner
+
+// Set from the command line: run the program as written instead of reordering it.
+part_one := false
 FASTEST_GAP :: 0.03
 
 CENTRE :: rl.Vector2{400, 372}
@@ -146,12 +152,16 @@ draw_scene :: proc(scene: farm.Farm, t: f64) {
 	// Side panel.
 	rl.DrawText(farm.TITLE, PANEL_X, 40, 28, common.TEXT)
 	phase: cstring = "The program, as written, coiled around the farm."
-	if t >= SORT_BEGIN && t < SORT_FINISH {
+	if moment.step >= count {
+		phase = "Program complete."
+	} else if part_one {
+		if running {
+			phase = "Part one: running it exactly as written."
+		}
+	} else if t >= SORT_BEGIN && t < SORT_FINISH {
 		phase = "Reordering: r first, then v, b, g, y, o."
 	} else if running {
-		phase = "Running the reordered program."
-	} else if moment.step >= count {
-		phase = "Program complete."
+		phase = "Part two: running the reordered program."
 	} else if t >= SORT_FINISH {
 		phase = "Reordered. Ready to run."
 	}
@@ -186,17 +196,19 @@ main :: proc() {
 	text, ok := common.read_input(YEAR, DAY)
 	scene: farm.Farm
 	if ok {
-		scene = farm.build(text, RUN_START, FASTEST_GAP)
+		part_one = common.flag_given("--part1")
+		scene = farm.build(text, PART_ONE_RUN_START if part_one else RUN_START, FASTEST_GAP, !part_one)
 		ok = len(scene.steps) > 0
 	}
 	finish := farm.end_time(scene) if ok else 0
 
 	if ok && common.record_requested() {
-		common.record_gif("day02_orbit", finish + 5, scene, draw_scene)
+		common.record_gif("day02_orbit_part1" if part_one else "day02_orbit", finish + 5, scene, draw_scene)
 		return
 	}
 	if ok && common.shots_requested() {
 		moments := [?]f64{0.5, 5.5, 12.5, 24, finish + 3}
+		name := "day02_orbit_part1" if part_one else "day02_orbit"
 		for moment, i in moments {
 			// Present the same frame a few times so the saved buffer is this one.
 			for _ in 0 ..< 3 {
@@ -205,7 +217,7 @@ main :: proc() {
 				rl.EndDrawing()
 				free_all(context.temp_allocator)
 			}
-			common.save_shot(fmt.tprintf("day02_orbit_%d", i + 1))
+			common.save_shot(fmt.tprintf("%s_%d", name, i + 1))
 		}
 		return
 	}

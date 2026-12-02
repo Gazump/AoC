@@ -43,6 +43,7 @@ odin run viz/template
 | 2026 day 2 | `odin run viz/2026/day02/rover` | Side view of the farm in a storm: program chips fly into their new order, then the robot drives the waypoint posts doing each job. |
 | 2026 day 2 | `odin run viz/2026/day02/orbit` | The waypoint line wound into a ring of six stations; the program is a spiral of beads that slide into colour bands and fire at the stations. |
 | 2026 day 2 | `odin run viz/2026/day02/field` | The waypoint line folded into a field seen from above; each stop lights up, so the reordered program paints the field in bands. |
+| 2026 day 2 | `odin run viz/2026/day02/orbit -- --part1` | The orbit for part one: the program is run exactly as written, with no reordering. |
 
 Keys in all of them: SPACE restarts, ENTER skips to the end, P pauses.
 

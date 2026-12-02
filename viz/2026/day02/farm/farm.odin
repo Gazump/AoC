@@ -38,7 +38,7 @@ Step :: struct {
 
 Farm :: struct {
 	original:    []int, // the program as given, as colour numbers 0..5
-	sorted:      []int, // the reordered program
+	sorted:      []int, // the program that is run: reordered, or as written for part one
 	destination: []int, // where each original instruction ends up in `sorted`
 	steps:       []Step, // the reordered program, carried out
 	total:       int, // total distance of the reordered program
@@ -79,7 +79,8 @@ TRAVEL :: 0.6 // share of a step spent moving; the rest is the job
 
 // Builds everything from the puzzle input. Steps begin at `run_start` seconds, start
 // and finish slowly, and take `fastest_gap` seconds each through the middle.
-build :: proc(text: string, run_start, fastest_gap: f64) -> Farm {
+// With `reorder` false the program is run as written, which is part one.
+build :: proc(text: string, run_start, fastest_gap: f64, reorder := true) -> Farm {
 	farm: Farm
 	farm.original = parse(text)
 	count := len(farm.original)
@@ -92,7 +93,7 @@ build :: proc(text: string, run_start, fastest_gap: f64) -> Farm {
 	offset := 0
 	for rank in 0 ..< COLOURS {
 		for colour in 0 ..< COLOURS {
-			if SORT_RANK[colour] == rank {
+			if SORT_RANK[colour] == rank && reorder {
 				next[colour] = offset
 				offset += farm.counts[colour]
 			}
@@ -101,8 +102,9 @@ build :: proc(text: string, run_start, fastest_gap: f64) -> Farm {
 	farm.sorted = make([]int, count)
 	farm.destination = make([]int, count)
 	for colour, i in farm.original {
-		farm.destination[i] = next[colour]
-		farm.sorted[next[colour]] = colour
+		place := next[colour] if reorder else i
+		farm.destination[i] = place
+		farm.sorted[place] = colour
 		next[colour] += 1
 	}
 

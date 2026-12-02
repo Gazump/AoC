@@ -116,6 +116,16 @@ draw_text_right :: proc(text: cstring, right, y, size: i32, color: rl.Color) {
 	rl.DrawText(text, right - rl.MeasureText(text, size), y, size, color)
 }
 
+// True when the program was started with the given command-line flag.
+flag_given :: proc(flag: string) -> bool {
+	for arg in os.args[1:] {
+		if arg == flag {
+			return true
+		}
+	}
+	return false
+}
+
 // True when the program was started with --shots: it should save still frames of
 // fixed moments into captures/ and exit, which is how visualizations are checked.
 shots_requested :: proc() -> bool {
