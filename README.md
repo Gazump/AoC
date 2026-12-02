@@ -10,10 +10,33 @@ Two streams, kept deliberately separate:
 A day's visualization is only built **after** I have solved that day myself, because a
 visualization necessarily contains a solution.
 
+## Visualizations
+
+### Day 1: Dusty Shed
+
+Every container ID gets its own stack; the three most common and the three rarest are
+picked out as the crates arrive.
+
+![Day 1: crates onto shelves](media/day01_shelves.gif)
+
+### Day 2: Fulminating Farmland
+
+The waypoint line wound into a ring of six stations, with the program as a spiral of
+beads. Part one runs the program as written:
+
+![Day 2, part one: the orbit](media/day02_orbit_part1.gif)
+
+Part two reorders the program first:
+
+![Day 2, part two: the orbit](media/day02_orbit.gif)
+
+More visualizations, and how to run or record them, are in [viz/README.md](viz/README.md).
+
 ## Layout
 
 ```
 solutions/<year>/DayNN/   my own solutions: one F# project per year, a folder per day
+media/                    GIFs shown in this README
 viz/common/               shared Odin helpers (input loading, window setup)
 viz/template/             starter visualization to copy
 viz/<year>/dayNN/         one Odin program per visualized day
