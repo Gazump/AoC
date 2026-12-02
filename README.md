@@ -4,7 +4,7 @@ Two streams, kept deliberately separate:
 
 | Stream | Folder | Who writes it | Language |
 | --- | --- | --- | --- |
-| Solutions | [`solutions/`](solutions/) | Me, by hand | A functional language (see [solutions/README.md](solutions/README.md)) |
+| Solutions | [`solutions/`](solutions/) | Me, by hand | F# (see [solutions/README.md](solutions/README.md)) |
 | Visualizations | [`viz/`](viz/) | AI-assisted | [Odin](https://odin-lang.org/) + raylib |
 
 A day's visualization is only built **after** I have solved that day myself, because a
@@ -13,7 +13,7 @@ visualization necessarily contains a solution.
 ## Layout
 
 ```
-solutions/<year>/dayNN/   my own solutions
+solutions/<year>/         my own solutions: one F# project per year, DayNN.fs per day
 viz/common/               shared Odin helpers (input loading, window setup)
 viz/template/             starter visualization to copy
 viz/<year>/dayNN/         one Odin program per visualized day
