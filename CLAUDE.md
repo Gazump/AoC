@@ -1,0 +1,24 @@
+# Advent of Code repo: rules for AI assistants
+
+This repo has two streams with different rules.
+
+## `solutions/` is the user's own work
+
+- Do not write, complete, fix or refactor solution code in `solutions/`.
+- Do not reveal puzzle answers, algorithms or hints for a day unless the user explicitly
+  asks for a hint on that day. If they ask for a hint, give the smallest nudge that helps.
+- Language questions (syntax, tooling, idioms, error messages) are fine to answer, using
+  examples that are not the puzzle's solution.
+
+## `viz/` is AI-assisted
+
+- Visualizations are written in Odin using `vendor:raylib` (ships with the compiler).
+- Only build a visualization for a day the user has already solved. A visualization
+  contains a solution, so check `solutions/<year>/dayNN/` exists or ask first.
+- One program per day in `viz/<year>/dayNN/`, starting from `viz/template/`.
+  Shared helpers go in `viz/common/`.
+- Programs are run from the repository root and read `inputs/<year>/dayNN.txt`.
+
+## Never commit
+
+- Puzzle inputs (`inputs/` is git-ignored) or puzzle description text.

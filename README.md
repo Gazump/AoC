@@ -1,0 +1,38 @@
+# Advent of Code
+
+Two streams, kept deliberately separate:
+
+| Stream | Folder | Who writes it | Language |
+| --- | --- | --- | --- |
+| Solutions | [`solutions/`](solutions/) | Me, by hand | A functional language (see [solutions/README.md](solutions/README.md)) |
+| Visualizations | [`viz/`](viz/) | AI-assisted | [Odin](https://odin-lang.org/) + raylib |
+
+A day's visualization is only built **after** I have solved that day myself, because a
+visualization necessarily contains a solution.
+
+## Layout
+
+```
+solutions/<year>/dayNN/   my own solutions
+viz/common/               shared Odin helpers (input loading, window setup)
+viz/template/             starter visualization to copy
+viz/<year>/dayNN/         one Odin program per visualized day
+inputs/<year>/dayNN.txt   puzzle inputs, shared by both streams (git-ignored)
+```
+
+## Puzzle inputs
+
+Advent of Code asks that puzzle inputs and puzzle text are not redistributed, so
+`inputs/` is git-ignored and puzzle descriptions are never committed. Save your input
+as `inputs/<year>/dayNN.txt` (for example `inputs/2026/day01.txt`).
+
+## Running a visualization
+
+Requires the Odin compiler (which on Windows needs the MSVC build tools and Windows SDK
+to link). Run from the repository root so the `inputs/` path resolves:
+
+```powershell
+odin run viz/template -out:build/template.exe
+```
+
+See [viz/README.md](viz/README.md) for details.

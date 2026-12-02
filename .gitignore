@@ -1,0 +1,26 @@
+# Puzzle inputs and puzzle text must not be redistributed
+inputs/**
+!inputs/README.md
+puzzle.md
+puzzle.txt
+
+# Odin / native build outputs
+build/
+*.exe
+*.pdb
+*.obj
+*.o
+*.ilk
+*.exp
+*.lib
+*.dll
+
+# Captured frames / recordings from visualizations
+captures/
+
+# Editors and OS
+.vscode/
+.idea/
+*.swp
+Thumbs.db
+.DS_Store
