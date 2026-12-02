@@ -17,7 +17,7 @@ dotnet run --project solutions/2026 -- 1
 The day's input is downloaded on first run (see below) and cached as
 `inputs/2026/day01.txt`. Answers are submitted by hand on the website.
 
-To run against an example instead, save it as `example.txt` in the day's folder
+To run against an example instead, paste it into `example.txt` in the day's folder
 (example files are git-ignored, as they are puzzle text) and name it:
 
 ```powershell
@@ -48,11 +48,18 @@ to a repository URL or contact address to do so.
 
 ## Adding a day
 
-1. Create `2026/DayNN/DayNN.fs` as `module DayNN` with `part1` and `part2`, each taking
-   the input text and returning the answer as a string (use `string` on a number).
-2. Add `<Compile Include="DayNN/DayNN.fs" />` to `2026/Aoc2026.fsproj`, above
-   `Program.fs`. F# compiles files in the listed order.
-3. Register it in the `days` map in `2026/Program.fs`.
+```powershell
+dotnet run --project solutions/2026 -- new 2
+```
+
+This creates `2026/Day02/` with a `Day02.fs` stub and a blank `example.txt` to paste the
+puzzle's example into. Existing files are never overwritten.
+
+Nothing needs registering: the project compiles every `DayNN/DayNN.fs`, and the runner
+finds any module named `DayNN` that has `part1` and `part2` functions taking the input
+text. They can return any type (a number, a string); the runner prints it. Because days
+are found by name, a misnamed module or function shows up as "does not exist yet" at
+run time rather than as a compile error.
 
 ## Layout
 
