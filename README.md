@@ -12,23 +12,11 @@ visualization necessarily contains a solution.
 
 ## Visualizations
 
-### Day 1: Dusty Shed
+Day 2, "Fulminating Farmland": the robot's program is reordered, then the robot runs
+along the line of waypoints, folded here into a field. Each stop lights up, so the
+reordered program paints the field in bands.
 
-Every container ID gets its own stack; the three most common and the three rarest are
-picked out as the crates arrive.
-
-![Day 1: crates onto shelves](media/day01_shelves.gif)
-
-### Day 2: Fulminating Farmland
-
-The waypoint line wound into a ring of six stations, with the program as a spiral of
-beads. Part one runs the program as written:
-
-![Day 2, part one: the orbit](media/day02_orbit_part1.gif)
-
-Part two reorders the program first:
-
-![Day 2, part two: the orbit](media/day02_orbit.gif)
+![Day 2: the field from above](media/day02_field.gif)
 
 More visualizations, and how to run or record them, are in [viz/README.md](viz/README.md).
 
