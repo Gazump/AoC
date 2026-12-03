@@ -27,6 +27,13 @@ field in bands.
 
 ![Day 2: the field from above](media/day02_field.gif)
 
+### Day 3: Foggy Forest
+
+Part two counts every square, at any angle, with a tree at each corner. Six tests in
+slow motion show how one is found, then a scan line tests every pair of trees.
+
+![Day 3: the scanner](media/day03_scanner.gif)
+
 More visualizations, and how to run or record them, are in [viz/README.md](viz/README.md).
 
 ## Layout
