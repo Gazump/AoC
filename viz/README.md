@@ -49,6 +49,7 @@ odin run viz/template
 | 2026 day 3 | `odin run viz/2026/day03/cycles` | Part two as a neon game grid: a light cycle rides round every square that has a tree at each corner. |
 | 2026 day 3 | `odin run viz/2026/day03/arena` | The same grid in 3D with a circling camera; each square throws up walls of light, smallest first. |
 | 2026 day 3 | `odin run viz/2026/day03/scanner` | How the squares are found: six tests in slow motion, then a scan line that tests every pair of trees. |
+| 2026 day 3 | `odin run viz/2026/day03/survey` | Which trees are real? The train pulls in beside the forest, seen at an angle, and surveys it in two passes. Trees at a corner of any square are cut to stumps; the ones in no square are left standing. |
 
 Keys in all of them: SPACE restarts, ENTER skips to the end, P pauses.
 
