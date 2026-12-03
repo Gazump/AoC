@@ -146,7 +146,7 @@ save_shot :: proc(name: string) {
 RECORD_FPS :: 25 // GIF frame delays are whole hundredths of a second, so 25 is exact
 
 // True when the program was started with --record: it should render the whole
-// animation to captures/<name>.gif and exit.
+// animation to captures/<name>.gif (or .mp4, with --mp4 as well) and exit.
 record_requested :: proc() -> bool {
 	for arg in os.args[1:] {
 		if arg == "--record" {
@@ -195,16 +195,29 @@ record_gif :: proc(name: string, seconds: f64, scene: $T, draw: proc(scene: T, t
 		free_all(context.temp_allocator)
 	}
 
-	// Two passes in one command: build a palette from the frames, then apply it.
+	// A GIF by default. With --mp4, a video instead: far smaller for busy scenes,
+	// which GIF compresses badly.
 	output := fmt.tprintf("captures/%s.gif", name)
 	ffmpeg := os.Process_Desc {
 		command = {
 			"ffmpeg", "-y", "-loglevel", "error",
 			"-framerate", fmt.tprint(RECORD_FPS),
 			"-i", fmt.tprintf("%s/%%04d.png", frames_folder),
+			// Two passes in one command: build a palette from the frames, then apply it.
 			"-vf", "split[a][b];[a]palettegen=stats_mode=diff[p];[b][p]paletteuse=dither=none:diff_mode=rectangle",
 			output,
 		},
+	}
+	if flag_given("--mp4") {
+		output = fmt.tprintf("captures/%s.mp4", name)
+		ffmpeg.command = {
+			"ffmpeg", "-y", "-loglevel", "error",
+			"-framerate", fmt.tprint(RECORD_FPS),
+			"-i", fmt.tprintf("%s/%%04d.png", frames_folder),
+			"-c:v", "libx264", "-crf", "24", "-preset", "slow", "-pix_fmt", "yuv420p",
+			"-movflags", "+faststart",
+			output,
+		}
 	}
 	state, _, errors, err := os.process_exec(ffmpeg, context.allocator)
 	if err != nil || state.exit_code != 0 {
@@ -218,4 +231,62 @@ record_gif :: proc(name: string, seconds: f64, scene: $T, draw: proc(scene: T, t
 	}
 	_ = os.remove(frames_folder)
 	fmt.printfln("Saved %s (%d frames at %d fps).", output, total, RECORD_FPS)
+}
+
+// The standard way to show a scene whose every moment can be drawn from a time value:
+// plays it in the window (SPACE restart, ENTER skip to the end, P pause), or with
+// --shots saves the given moments as stills, or with --record saves a GIF. `name`
+// names the files written to captures/; `finish` is when the animation's action ends.
+run :: proc(name: string, finish: f64, shot_moments: []f64, scene: $T, draw: proc(scene: T, t: f64)) {
+	if record_requested() {
+		record_gif(name, finish + 5, scene, draw)
+		return
+	}
+	if shots_requested() {
+		for moment, i in shot_moments {
+			// Present the same frame a few times so the saved buffer is this one.
+			for _ in 0 ..< 3 {
+				rl.BeginDrawing()
+				draw(scene, moment)
+				rl.EndDrawing()
+				free_all(context.temp_allocator)
+			}
+			save_shot(fmt.tprintf("%s_%d", name, i + 1))
+		}
+		return
+	}
+
+	t: f64
+	paused := false
+	for !rl.WindowShouldClose() {
+		if rl.IsKeyPressed(.SPACE) {
+			t = 0
+		}
+		if rl.IsKeyPressed(.ENTER) {
+			t = finish
+		}
+		if rl.IsKeyPressed(.P) {
+			paused = !paused
+		}
+		if !paused {
+			t += f64(rl.GetFrameTime())
+		}
+		rl.BeginDrawing()
+		draw(scene, t)
+		draw_text_right("SPACE restart   ENTER skip to end   P pause", WINDOW_WIDTH - 12, WINDOW_HEIGHT - 14, 10, DIM)
+		rl.EndDrawing()
+		free_all(context.temp_allocator)
+	}
+}
+
+// Shown instead of a scene when the day's input file is not there.
+show_missing_input :: proc(year, day: int) {
+	for !rl.WindowShouldClose() {
+		rl.BeginDrawing()
+		rl.ClearBackground(BACKGROUND)
+		rl.DrawText(fmt.ctprintf("Missing input: %s", input_path(year, day)), 40, 40, 24, GOLD)
+		rl.DrawText("Run from the repository root.", 40, 76, 20, DIM)
+		rl.EndDrawing()
+		free_all(context.temp_allocator)
+	}
 }

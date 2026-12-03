@@ -29,6 +29,8 @@ odin run viz/template
 
 - `common/` shared helpers: input loading, window setup, palette.
 - `template/` starter that draws the input as an animated character grid.
+- `2026/day03/forest/` is not a program either: it holds the Day 3 square-finding logic
+  and neon drawing shared by that day's three visualizations.
 - `2026/day02/farm/` is not a program: it holds the Day 2 puzzle logic, colours and
   timing shared by that day's three visualizations.
 - `<year>/dayNN/` one program per visualized day, or one subfolder per program when a
@@ -44,6 +46,9 @@ odin run viz/template
 | 2026 day 2 | `odin run viz/2026/day02/orbit` | The waypoint line wound into a ring of six stations; the program is a spiral of beads that slide into colour bands and fire at the stations. |
 | 2026 day 2 | `odin run viz/2026/day02/field` | The waypoint line folded into a field seen from above; each stop lights up, so the reordered program paints the field in bands. |
 | 2026 day 2 | `odin run viz/2026/day02/orbit -- --part1` | The orbit for part one: the program is run exactly as written, with no reordering. |
+| 2026 day 3 | `odin run viz/2026/day03/cycles` | Part two as a neon game grid: a light cycle rides round every square that has a tree at each corner. |
+| 2026 day 3 | `odin run viz/2026/day03/arena` | The same grid in 3D with a circling camera; each square throws up walls of light, smallest first. |
+| 2026 day 3 | `odin run viz/2026/day03/scanner` | How the squares are found: six tests in slow motion, then a scan line that tests every pair of trees. |
 
 Keys in all of them: SPACE restarts, ENTER skips to the end, P pauses.
 
@@ -59,6 +64,15 @@ odin run viz/2026/day01/shelves -- --record
 Recording takes about half a minute; the window shows progress along its bottom edge.
 The shelves GIF is about 2.5 MB. The torch one is about 20 MB because of its soft
 lighting, so convert that to video if it needs to be small.
+
+Add `--mp4` as well to save a video instead of a GIF:
+
+```powershell
+odin run viz/2026/day03/arena -- --record --mp4
+```
+
+Use that for busy scenes. The Day 3 visualizations are hundreds of megabytes as GIFs
+but 13 to 45 MB as video.
 
 ## Checking a visualization without watching it
 

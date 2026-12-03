@@ -23,6 +23,7 @@ This repo has two streams with different rules.
 - Drive animations from a single time value so any moment can be drawn directly, and
   support `--shots` (see `common.shots_requested`) to save still frames to `captures/`.
   Build with `-vet`, run with `--shots`, and look at the frames before calling it done.
+  New programs should use `common.run`, which provides playback, `--shots` and `--record`.
 - Programs are run from the repository root and read `inputs/<year>/dayNN.txt`.
 
 ## Commits
