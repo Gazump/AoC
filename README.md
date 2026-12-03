@@ -29,10 +29,11 @@ field in bands.
 
 ### Day 3: Foggy Forest
 
-Part two counts every square, at any angle, with a tree at each corner. Six tests in
-slow motion show how one is found, then a scan line tests every pair of trees.
+Which trees are real? The train pulls in beside the forest and surveys it twice: once
+for squares lined up with the map, once for squares at an angle. A tree at a corner of
+any square was planted and is cut to a stump; the few in no square are left standing.
 
-![Day 3: the scanner](media/day03_scanner.gif)
+![Day 3: the survey](media/day03_survey.gif)
 
 More visualizations, and how to run or record them, are in [viz/README.md](viz/README.md).
 
