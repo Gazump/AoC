@@ -1,12 +1,14 @@
 module Day04
 
 let doesThisLengthWork (l: int, s: string) =
-  s
-  |> Seq.indexed
-  |> Seq.filter (fun (_, c) -> c <> '?')
-  |> Seq.groupBy (fun (i, _) -> i % l)
-  |> Seq.forall (fun (_, group) ->
-    group |> Seq.map snd |> Seq.distinct |> Seq.length <= 1)
+  seq { 0 .. l - 1 }
+  |> Seq.forall (fun slot ->
+    seq { slot .. l .. s.Length - 1 }
+    |> Seq.map (fun i -> s.[i])
+    |> Seq.filter ((<>) '?')
+    |> Seq.distinct
+    |> Seq.truncate 2
+    |> Seq.length <= 1)
 
 let shortestPatternLength (line: string) =
   let uniqueCount = max 1 (line |> Seq.filter ((<>) '?') |> Set.ofSeq |> Set.count)
