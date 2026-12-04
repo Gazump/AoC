@@ -35,6 +35,14 @@ any square was planted and is cut to a stump; the few in no square are left stan
 
 ![Day 3: the survey](media/day03_survey.gif)
 
+### Day 4
+
+Part two on a small made-up barcode. For each pattern length, the stripes that would
+share a slot lift out and are compared with the first readable one; `?` stripes are
+wild. One mismatch throws the length out, and the first length with none is the answer.
+
+![Day 4: which stripes must match](media/day04_match.gif)
+
 More visualizations, and how to run or record them, are in [viz/README.md](viz/README.md).
 
 ## Layout
