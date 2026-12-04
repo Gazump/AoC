@@ -33,6 +33,8 @@ odin run viz/template
   and neon drawing shared by that day's three visualizations.
 - `2026/day02/farm/` is not a program: it holds the Day 2 puzzle logic, colours and
   timing shared by that day's three visualizations.
+- `2026/day04/barcode/` is not a program: it holds the Day 4 pattern search, timing and
+  barcode drawing shared by that day's visualizations.
 - `<year>/dayNN/` one program per visualized day, or one subfolder per program when a
   day has several (for example `2026/day01/shelves/` and `2026/day01/torch/`).
 
@@ -50,6 +52,10 @@ odin run viz/template
 | 2026 day 3 | `odin run viz/2026/day03/arena` | The same grid in 3D with a circling camera; each square throws up walls of light, smallest first. |
 | 2026 day 3 | `odin run viz/2026/day03/scanner` | How the squares are found: six tests in slow motion, then a scan line that tests every pair of trees. |
 | 2026 day 3 | `odin run viz/2026/day03/survey` | Which trees are real? The train pulls in beside the forest, seen at an angle, and surveys it in two passes. Trees at a corner of any square are cut to stumps; the ones in no square are left standing. |
+| 2026 day 4 | `odin run viz/2026/day04/match` | Part two on a small made-up code with a pattern five long. For each length from 3 up, the stripes that would share a slot lift out, numbered by position, and are compared to the first readable one: `=` or `≠`, with `?` stripes wild. |
+| 2026 day 4 | `odin run viz/2026/day04/reader` | Part two close up: the start of the barcode with the same code one pattern length further on underneath. A reading head runs along until two stripes in a column clash; at the right length every repeat stacks up and fuses into the finished barcode. |
+| 2026 day 4 | `odin run viz/2026/day04/stack` | The code cut into strips of the length being tested and stacked, with the barcode that length would print underneath: a bar only where a whole column is one colour. |
+| 2026 day 4 | `odin run viz/2026/day04/drum` | The same test in 3D: the code wound onto a drum, one pattern length per turn. The drum grows a stripe at a time until the columns agree, then turns once under the scanner's beam. |
 
 Keys in all of them: SPACE restarts, ENTER skips to the end, P pauses.
 
